@@ -1,0 +1,25 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: inclusa-vision-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: inclusa_vision
+      MYSQL_USER: inclusa
+      MYSQL_PASSWORD: inclusa123
+    ports:
+      - "3306:3306"
+    volumes:
+      - inclusa_mysql_data:/var/lib/mysql
+      # Aplica o schema e o seed na primeira subida do volume vazio
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+      - ./seed.sql:/docker-entrypoint-initdb.d/02-seed.sql:ro
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-proot123"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  inclusa_mysql_data:
