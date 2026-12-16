@@ -1,5 +1,7 @@
 # Inclusa Vision API
 
+[![CI](https://github.com/pedr0coder/inclusa-vision-api/actions/workflows/ci.yml/badge.svg)](https://github.com/pedr0coder/inclusa-vision-api/actions/workflows/ci.yml)
+
 API backend do **Inclusa Vision** - acessibilidade no transporte público para pessoas com deficiência visual, em Sorocaba/SP.
 
 Site do projeto: [inclusavision.com.br](https://inclusavision.com.br)
@@ -71,6 +73,14 @@ USE_MOCK_DB=true npm run dev
 ```
 
 > **O que foi testado:** em 15/12/2026 a API foi validada contra um banco real compatível com MySQL - MariaDB 10.11 local (não o MySQL 8.0 oficial do `docker-compose.yml`, que segue sem teste neste ambiente por não haver Docker aqui). `npm run migrate` e `npm run seed` aplicados (inclusive duas vezes, sem duplicar dados), as 10 consultas de `docs/queries.sql` executadas e os endpoints principais testados de ponta a ponta: `/health` com `banco: "mysql"`, listagem/busca de linhas e paradas, itinerário, login com usuário do seed, favoritos (criar/listar/remover) e escrita autenticada. Antes disso, o servidor também já subia em modo mock (`USE_MOCK_DB=true`).
+
+### Testes automatizados
+
+```bash
+npm test
+```
+
+A suíte em `test/api.test.js` usa o runner nativo do Node (`node:test`, sem dependência extra) e roda em modo mock, sem precisar de MySQL no ar. São 16 testes cobrindo `/health`, listagem, busca, filtro e paginação de linhas e paradas, itinerário, registro, login, token JWT, escrita autenticada e favoritos, incluindo os erros 400, 401, 404 e 409.
 
 ## Endpoints
 
