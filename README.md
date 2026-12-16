@@ -1,5 +1,7 @@
 # Inclusa Vision API
 
+[![CI](https://github.com/pedr0coder/inclusa-vision-api/actions/workflows/ci.yml/badge.svg)](https://github.com/pedr0coder/inclusa-vision-api/actions/workflows/ci.yml)
+
 API backend do **Inclusa Vision** - acessibilidade no transporte público para pessoas com deficiência visual, em Sorocaba/SP.
 
 Site do projeto: [inclusavision.com.br](https://inclusavision.com.br)
