@@ -204,6 +204,6 @@ Em `docs/queries.sql` há 10 consultas prontas, entre elas:
 
 - [x] Validar com banco real compatível com MySQL (MariaDB 10.11 local, 15/12/2026): `npm run migrate && npm run seed` + endpoints principais.
 - [ ] Validar também com o MySQL 8.0 oficial via `docker compose up -d` em uma máquina com Docker.
-- [ ] Adicionar testes automatizados (ex.: supertest + banco de teste).
+- [x] Testes automatizados: suíte com 16 testes usando o runner nativo do Node (`npm test`), rodando em modo mock e no CI do GitHub Actions.
 - [ ] Paginação/filtro também em `/api/linhas/:id/paradas` e busca por proximidade (latitude/longitude).
-- [ ] Publicar no GitHub como repositório próprio e fixar no perfil.
+- [x] Publicar no GitHub como repositório próprio e fixar no perfil.
